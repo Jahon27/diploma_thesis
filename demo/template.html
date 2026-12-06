@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>UML to Python | Thesis Demo</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#132b29;background:#f1f5f3;line-height:1.5;accent-color:#245f56}*{box-sizing:border-box}body{margin:0}header{background:#163d37;color:white;padding:2.7rem max(1.2rem,calc((100vw - 1260px)/2))}h1{font-size:clamp(2.4rem,6vw,4rem);margin:0;letter-spacing:-.06em}header p{margin:.35rem 0 0;color:#dce9e6}main{max-width:1300px;margin:auto;padding:1.4rem}.controls,.stats,.actions{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}.controls{margin-bottom:1.3rem}label{font-weight:650}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #73928b;border-radius:.5rem;padding:.55rem .8rem}button{cursor:pointer}select:focus-visible,button:focus-visible{outline:3px solid #478a7d;outline-offset:2px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}section{background:white;border:1px solid #cad8d2;border-radius:.8rem;padding:1.1rem;min-width:0}h2{margin:0 0 1rem;font-size:1.22rem}figure{margin:1rem 0 0}img{display:block;width:100%;max-height:430px;object-fit:contain;background:white}pre{overflow:auto;height:480px;background:#132a27;color:#e2f0ec;padding:1rem;border-radius:.5rem;font-size:.9rem}output{display:block;font-weight:650;margin:.8rem 0}table{width:100%;border-collapse:collapse}th,td{padding:.4rem;border-bottom:1px solid #d9e3df;text-align:left}.metrics{margin-top:1rem}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+[hidden]{display:none!important}button[aria-pressed=true]{background:#e0efea;border-color:#245f56}#downloadDiagram{margin-top:1rem}</style>
+<header><h1>UML to Python</h1><p>Thesis demonstration using saved generation outputs</p></header>
+<main>
+<div class="controls"><label for="scenario">Scenario</label><select id="scenario"></select><label for="variant">Output</label><select id="variant"></select></div>
+<div class="grid">
+<section><h2>Input diagrams</h2><div class="actions"><button id="classDiagram" aria-pressed="true">Class diagram</button><button id="sequenceDiagram" aria-pressed="false">Sequence diagram</button></div><figure><img id="diagram" alt=""><p id="previewNotice" hidden>This diagram is available as a draw.io source file.</p></figure><button id="downloadDiagram">Download draw.io diagram</button></section>
+<section><h2>Generated Python</h2><output id="score"></output><pre tabindex="0"><code id="code"></code></pre><button id="download">Download Python</button></section>
+</div>
+<section class="metrics"><h2>Evaluation against the reference implementation</h2><table><thead><tr><th>Output</th><th>Python syntax</th><th>UML fidelity</th></tr></thead><tbody id="comparison"></tbody></table></section>
+</main>
+<script>
+const cases = __CASES__;
+const get = id => document.getElementById(id);
+const scenario = get('scenario'), variant = get('variant');
+let diagramType = 0;
+const active = () => cases[scenario.selectedIndex];
+const fidelity = item => item.score == null ? 'Not evaluated' : item.score.toFixed(4);
+function showDiagram() {
+  const diagram = active().diagrams[diagramType];
+  const image = get('diagram');
+  image.hidden = !diagram.image;
+  if (diagram.image) image.src = diagram.image;
+  else image.removeAttribute('src');
+  image.alt = active().name + (diagramType ? ' sequence diagram' : ' class diagram');
+  get('previewNotice').hidden = Boolean(diagram.image);
+  get('classDiagram').setAttribute('aria-pressed', String(diagramType === 0));
+  get('sequenceDiagram').setAttribute('aria-pressed', String(diagramType === 1));
+}
+function showOutput() {
+  const item = active().variants[variant.selectedIndex];
+  get('code').textContent = item?.code ?? 'No Python output is attached to this scenario.';
+  get('score').textContent = item ? 'UML fidelity: ' + fidelity(item) : '';
+  get('download').disabled = !item;
+}
+function showCase() {
+  variant.replaceChildren(...active().variants.map(item => new Option(item.label)));
+  if (!active().variants.length) variant.add(new Option('No saved output'));
+  variant.disabled = !active().variants.length;
+  get('comparison').replaceChildren(...active().variants.map(item => {
+    const row = document.createElement('tr');
+    for (const value of [item.label, item.syntax == null ? 'Not checked' : (item.syntax ? 'Passed' : 'Failed'), fidelity(item)]) {
+      row.insertCell().textContent = value;
+    }
+    return row;
+  }));
+  if (!active().variants.length) {
+    const cell = get('comparison').insertRow().insertCell();
+    cell.colSpan = 3;
+    cell.textContent = 'No saved output for this diagram pair.';
+  }
+  showDiagram();
+  showOutput();
+}
+scenario.replaceChildren(...cases.map(item => new Option(item.name)));
+scenario.onchange = showCase;
+variant.onchange = showOutput;
+get('classDiagram').onclick = () => {diagramType = 0; showDiagram();};
+get('sequenceDiagram').onclick = () => {diagramType = 1; showDiagram();};
+function download(content, name, mimeType) {
+  const href = URL.createObjectURL(new Blob([content], {type: mimeType}));
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+get('download').onclick = () => {
+  const item = active().variants[variant.selectedIndex];
+  if (item) download(item.code, item.filename, 'text/x-python');
+};
+get('downloadDiagram').onclick = () => {
+  const diagram = active().diagrams[diagramType];
+  download(diagram.xml, diagram.filename, 'application/xml');
+};
+showCase();
+</script></html>
