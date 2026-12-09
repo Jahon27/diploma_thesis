@@ -1,0 +1,115 @@
+{
+  "syntax_valid": true,
+  "classes": {
+    "reference_count": 7,
+    "candidate_count": 7,
+    "correct_count": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "methods": {
+    "reference_count": 35,
+    "candidate_count": 35,
+    "correct_count": 35,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "attributes": {
+    "reference_count": 35,
+    "candidate_count": 35,
+    "exact_correct_count": 35,
+    "renamed_count": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "exact_name_recall": 1.0,
+    "renamed": [],
+    "missing": [],
+    "invented": []
+  },
+  "calls": {
+    "reference_count": 11,
+    "candidate_count": 13,
+    "correct_count": 11,
+    "precision": 0.8462,
+    "recall": 1.0,
+    "missing": [],
+    "extra": [
+      "catalog.hasNextDataset",
+      "reader.hasNextChunk"
+    ],
+    "exact_order_match": false,
+    "reference_order": [
+      "catalog.nextDataset",
+      "snapshot.createSnapshot",
+      "reader.openSnapshot",
+      "reader.nextChunk",
+      "integrity.verifyChecksum",
+      "storage.storeChunk",
+      "audit.recordStored",
+      "audit.recordCorruptChunk",
+      "reader.closeSnapshot",
+      "snapshot.releaseSnapshot",
+      "audit.recordSnapshotFailure"
+    ],
+    "candidate_order": [
+      "catalog.hasNextDataset",
+      "catalog.nextDataset",
+      "snapshot.createSnapshot",
+      "reader.openSnapshot",
+      "reader.hasNextChunk",
+      "reader.nextChunk",
+      "integrity.verifyChecksum",
+      "storage.storeChunk",
+      "audit.recordStored",
+      "audit.recordCorruptChunk",
+      "reader.closeSnapshot",
+      "snapshot.releaseSnapshot",
+      "audit.recordSnapshotFailure"
+    ]
+  },
+  "control_flow": {
+    "exact_match": true,
+    "reference": {
+      "if": 2,
+      "while": 2,
+      "for": 0
+    },
+    "candidate": {
+      "if": 2,
+      "while": 2,
+      "for": 0
+    },
+    "difference": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    }
+  },
+  "reference_conditions": [
+    "while hasNextDataset",
+    "if snapshotCreated",
+    "while hasNextChunk",
+    "if checksumValid"
+  ],
+  "candidate_conditions": [
+    "while catalog.hasNextDataset()",
+    "if snapshotId",
+    "while reader.hasNextChunk()",
+    "if checksumValid"
+  ],
+  "uml_fidelity": {
+    "class_f1": 1.0,
+    "method_f1": 1.0,
+    "attribute_f1": 1.0,
+    "call_f1": 0.9167,
+    "control_flow_score": 1.0,
+    "overall_uml_fidelity": 0.9833
+  },
+  "reference_kind": "rule_based_baseline",
+  "reference_file": "outputs/parser_generated_output/dataset_backup.py",
+  "candidate_file": "outputs/agent_generated_output/dataset_backup_parser_baseline/iteration_01.py"
+}

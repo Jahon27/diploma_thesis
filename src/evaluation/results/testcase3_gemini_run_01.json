@@ -28,12 +28,12 @@
     "exact_name_recall": 0.0,
     "renamed": [
       {
-        "reference": "User.password",
-        "candidate": "User._password"
-      },
-      {
         "reference": "User.userId",
         "candidate": "User._userId"
+      },
+      {
+        "reference": "User.password",
+        "candidate": "User._password"
       },
       {
         "reference": "User.username",
@@ -87,8 +87,8 @@
     },
     "difference": {
       "while": 0,
-      "if": -1,
-      "for": 0
+      "for": 0,
+      "if": -1
     }
   },
   "reference_conditions": [

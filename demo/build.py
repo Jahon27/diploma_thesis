@@ -39,7 +39,7 @@ SCENARIOS = [
     ("Warehouse shift", "warehouse-shift", "warehouse-shift-sequence",
      "warehouse_shift.py", None, None, None),
     ("University UML example", "uml-class-example_1", "uml-sequence-example_1",
-     None, None, None, None),
+     "generated_model.py", None, None, None),
 ]
 
 
@@ -52,19 +52,25 @@ def diagram(source_name, preview_name):
     return {"filename": path.name, "xml": path.read_text(encoding="utf-8"), "image": image}
 
 
-def variant(label, path, reference):
+def variant(label, path, reference, *, baseline=False):
     code = path.read_text(encoding="utf-8")
     score = None
+    order_match = conditions_match = None
     try:
         ast.parse(code)
         syntax = True
     except SyntaxError:
         syntax = False
     if reference:
-        result = evaluate(SOURCE / "reference" / reference, path)
+        reference_path = reference if baseline else SOURCE / "reference" / reference
+        result = evaluate(reference_path, path)
         score = result["uml_fidelity"]["overall_uml_fidelity"]
+        if result["syntax_valid"]:
+            order_match = result["calls"]["exact_order_match"]
+            conditions_match = result["reference_conditions"] == result["candidate_conditions"]
     return {"label": label, "filename": path.name, "code": code,
-            "score": score, "syntax": syntax}
+            "score": score, "syntax": syntax,
+            "orderMatch": order_match, "conditionsMatch": conditions_match}
 
 
 def build():
@@ -80,8 +86,23 @@ def build():
         if agent:
             for path in sorted((OUTPUTS / "agent_generated_output" / agent).glob("iteration_*.py")):
                 variants.append(variant(f"Agent iteration {int(path.stem.rsplit('_', 1)[1])}", path, reference))
+        comparison = "Reference implementation" if reference else "No reference implementation"
+        if parser and not reference:
+            baseline = OUTPUTS / "parser_generated_output" / parser
+            case_id = "university_example" if baseline.stem == "generated_model" else baseline.stem
+            direct = OUTPUTS / "ai_generated_output" / f"nemotron_{case_id}_class_sequence.py"
+            iterations = sorted(
+                (OUTPUTS / "agent_generated_output" / f"{case_id}_parser_baseline").glob("iteration_*.py")
+            )
+            if direct.is_file() or iterations:
+                comparison = "Rule-based output as the comparison baseline"
+            if direct.is_file():
+                variants.append(variant("Nemotron", direct, baseline, baseline=True))
+            for path in iterations:
+                number = int(path.stem.rsplit("_", 1)[1])
+                variants.append(variant(f"Agent iteration {number}", path, baseline, baseline=True))
         cases.append({"name": name, "diagrams": [diagram(class_name, class_name), diagram(sequence, sequence)],
-                      "variants": variants})
+                      "variants": variants, "comparison": comparison})
     template = (Path(__file__).parent / "template.html").read_text(encoding="utf-8")
     payload = json.dumps(cases).replace("<", "\\u003c")
     (PROJECT / "demo.html").write_text(template.replace("__CASES__", payload), encoding="utf-8")

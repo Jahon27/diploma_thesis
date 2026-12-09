@@ -1,0 +1,97 @@
+{
+  "syntax_valid": true,
+  "classes": {
+    "reference_count": 5,
+    "candidate_count": 5,
+    "correct_count": 5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "methods": {
+    "reference_count": 15,
+    "candidate_count": 15,
+    "correct_count": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "attributes": {
+    "reference_count": 20,
+    "candidate_count": 21,
+    "exact_correct_count": 20,
+    "renamed_count": 0,
+    "precision": 0.9524,
+    "recall": 1.0,
+    "exact_name_recall": 1.0,
+    "renamed": [],
+    "missing": [],
+    "invented": [
+      "PrintQueue._jobs"
+    ]
+  },
+  "calls": {
+    "reference_count": 7,
+    "candidate_count": 0,
+    "correct_count": 0,
+    "precision": 1.0,
+    "recall": 0.0,
+    "missing": [
+      "job.markDeferred",
+      "job.markPrinted",
+      "log.recordDeferred",
+      "log.recordPrinted",
+      "printer.canPrint",
+      "printer.printDocument",
+      "queue.dequeue"
+    ],
+    "extra": [],
+    "exact_order_match": false,
+    "reference_order": [
+      "queue.dequeue",
+      "printer.canPrint",
+      "printer.printDocument",
+      "job.markPrinted",
+      "log.recordPrinted",
+      "job.markDeferred",
+      "log.recordDeferred"
+    ],
+    "candidate_order": []
+  },
+  "control_flow": {
+    "exact_match": false,
+    "reference": {
+      "if": 1,
+      "while": 1,
+      "for": 0
+    },
+    "candidate": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    },
+    "difference": {
+      "while": -1,
+      "for": 0,
+      "if": -1
+    }
+  },
+  "reference_conditions": [
+    "while queuedJob",
+    "if printerReady"
+  ],
+  "candidate_conditions": [],
+  "uml_fidelity": {
+    "class_f1": 1.0,
+    "method_f1": 1.0,
+    "attribute_f1": 0.9756,
+    "call_f1": 0.0,
+    "control_flow_score": 0.0,
+    "overall_uml_fidelity": 0.5951
+  },
+  "reference_kind": "rule_based_baseline",
+  "reference_file": "outputs/parser_generated_output/print_batch.py",
+  "candidate_file": "outputs/ai_generated_output/nemotron_print_batch_class_sequence.py"
+}

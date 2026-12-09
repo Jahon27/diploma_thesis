@@ -1,0 +1,259 @@
+{
+  "syntax_valid": true,
+  "classes": {
+    "reference_count": 7,
+    "candidate_count": 7,
+    "correct_count": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "methods": {
+    "reference_count": 35,
+    "candidate_count": 38,
+    "correct_count": 35,
+    "precision": 0.9211,
+    "recall": 1.0,
+    "missing": [],
+    "extra": [
+      "CarrierGateway.resetCounters",
+      "StockInventory.resetCounters",
+      "WarehouseAuditLog.resetCounters"
+    ]
+  },
+  "attributes": {
+    "reference_count": 35,
+    "candidate_count": 41,
+    "exact_correct_count": 0,
+    "renamed_count": 35,
+    "precision": 0.8537,
+    "recall": 1.0,
+    "exact_name_recall": 0.0,
+    "renamed": [
+      {
+        "reference": "ReceivingQueue.nextIndex",
+        "candidate": "ReceivingQueue._nextIndex"
+      },
+      {
+        "reference": "WarehouseCoordinator.shippedCount",
+        "candidate": "WarehouseCoordinator._shippedCount"
+      },
+      {
+        "reference": "StockInventory.reservedUnits",
+        "candidate": "StockInventory._reservedUnits"
+      },
+      {
+        "reference": "ReceivingQueue.queueId",
+        "candidate": "ReceivingQueue._queueId"
+      },
+      {
+        "reference": "ReceivingQueue.pendingReceiptIds",
+        "candidate": "ReceivingQueue._pendingReceiptIds"
+      },
+      {
+        "reference": "StockInventory.warehouseCode",
+        "candidate": "StockInventory._warehouseCode"
+      },
+      {
+        "reference": "DispatchQueue.queueId",
+        "candidate": "DispatchQueue._queueId"
+      },
+      {
+        "reference": "WarehouseCoordinator.warehouseId",
+        "candidate": "WarehouseCoordinator._warehouseId"
+      },
+      {
+        "reference": "CarrierGateway.carrierCode",
+        "candidate": "CarrierGateway._carrierCode"
+      },
+      {
+        "reference": "GoodsInspector.stationCode",
+        "candidate": "GoodsInspector._stationCode"
+      },
+      {
+        "reference": "StockInventory.availableUnits",
+        "candidate": "StockInventory._availableUnits"
+      },
+      {
+        "reference": "WarehouseAuditLog.eventCount",
+        "candidate": "WarehouseAuditLog._eventCount"
+      },
+      {
+        "reference": "ReceivingQueue.dockCode",
+        "candidate": "ReceivingQueue._dockCode"
+      },
+      {
+        "reference": "WarehouseCoordinator.exceptionCount",
+        "candidate": "WarehouseCoordinator._exceptionCount"
+      },
+      {
+        "reference": "DispatchQueue.priorityOrderCount",
+        "candidate": "DispatchQueue._priorityOrderCount"
+      },
+      {
+        "reference": "WarehouseAuditLog.lastEventType",
+        "candidate": "WarehouseAuditLog._lastEventType"
+      },
+      {
+        "reference": "CarrierGateway.bookedCount",
+        "candidate": "CarrierGateway._bookedCount"
+      },
+      {
+        "reference": "GoodsInspector.failedCount",
+        "candidate": "GoodsInspector._failedCount"
+      },
+      {
+        "reference": "DispatchQueue.pendingOrderIds",
+        "candidate": "DispatchQueue._pendingOrderIds"
+      },
+      {
+        "reference": "ReceivingQueue.capacity",
+        "candidate": "ReceivingQueue._capacity"
+      },
+      {
+        "reference": "WarehouseCoordinator.shiftId",
+        "candidate": "WarehouseCoordinator._shiftId"
+      },
+      {
+        "reference": "WarehouseAuditLog.logId",
+        "candidate": "WarehouseAuditLog._logId"
+      },
+      {
+        "reference": "GoodsInspector.lastReceiptId",
+        "candidate": "GoodsInspector._lastReceiptId"
+      },
+      {
+        "reference": "DispatchQueue.cutoffTime",
+        "candidate": "DispatchQueue._cutoffTime"
+      },
+      {
+        "reference": "StockInventory.inventoryId",
+        "candidate": "StockInventory._inventoryId"
+      },
+      {
+        "reference": "DispatchQueue.nextIndex",
+        "candidate": "DispatchQueue._nextIndex"
+      },
+      {
+        "reference": "WarehouseAuditLog.lastEntityId",
+        "candidate": "WarehouseAuditLog._lastEntityId"
+      },
+      {
+        "reference": "CarrierGateway.pickupWindow",
+        "candidate": "CarrierGateway._pickupWindow"
+      },
+      {
+        "reference": "WarehouseCoordinator.receivedCount",
+        "candidate": "WarehouseCoordinator._receivedCount"
+      },
+      {
+        "reference": "GoodsInspector.inspectorId",
+        "candidate": "GoodsInspector._inspectorId"
+      },
+      {
+        "reference": "CarrierGateway.lastTrackingId",
+        "candidate": "CarrierGateway._lastTrackingId"
+      },
+      {
+        "reference": "CarrierGateway.gatewayId",
+        "candidate": "CarrierGateway._gatewayId"
+      },
+      {
+        "reference": "WarehouseAuditLog.destination",
+        "candidate": "WarehouseAuditLog._destination"
+      },
+      {
+        "reference": "StockInventory.lastMovementId",
+        "candidate": "StockInventory._lastMovementId"
+      },
+      {
+        "reference": "GoodsInspector.checkedCount",
+        "candidate": "GoodsInspector._checkedCount"
+      }
+    ],
+    "missing": [],
+    "invented": [
+      "WarehouseCoordinator.audit",
+      "WarehouseCoordinator.carrier",
+      "WarehouseCoordinator.dispatch",
+      "WarehouseCoordinator.inspection",
+      "WarehouseCoordinator.inventory",
+      "WarehouseCoordinator.receiving"
+    ]
+  },
+  "calls": {
+    "reference_count": 12,
+    "candidate_count": 0,
+    "correct_count": 0,
+    "precision": 1.0,
+    "recall": 0.0,
+    "missing": [
+      "audit.recordBackorder",
+      "audit.recordReceipt",
+      "audit.recordRejection",
+      "audit.recordShipment",
+      "carrier.bookShipment",
+      "dispatch.nextOrder",
+      "inspection.inspectReceipt",
+      "inspection.recordDefect",
+      "inventory.commitShipment",
+      "inventory.receiveStock",
+      "inventory.reserveStock",
+      "receiving.nextReceipt"
+    ],
+    "extra": [],
+    "exact_order_match": false,
+    "reference_order": [
+      "receiving.nextReceipt",
+      "inspection.inspectReceipt",
+      "inventory.receiveStock",
+      "audit.recordReceipt",
+      "inspection.recordDefect",
+      "audit.recordRejection",
+      "dispatch.nextOrder",
+      "inventory.reserveStock",
+      "carrier.bookShipment",
+      "inventory.commitShipment",
+      "audit.recordShipment",
+      "audit.recordBackorder"
+    ],
+    "candidate_order": []
+  },
+  "control_flow": {
+    "exact_match": false,
+    "reference": {
+      "if": 2,
+      "while": 2,
+      "for": 0
+    },
+    "candidate": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    },
+    "difference": {
+      "while": -2,
+      "for": 0,
+      "if": -2
+    }
+  },
+  "reference_conditions": [
+    "while hasReceipts",
+    "while hasOrders",
+    "if inspectionPassed",
+    "if stockReserved"
+  ],
+  "candidate_conditions": [],
+  "uml_fidelity": {
+    "class_f1": 1.0,
+    "method_f1": 0.9589,
+    "attribute_f1": 0.9211,
+    "call_f1": 0.0,
+    "control_flow_score": 0.0,
+    "overall_uml_fidelity": 0.576
+  },
+  "reference_kind": "rule_based_baseline",
+  "reference_file": "outputs/parser_generated_output/warehouse_shift.py",
+  "candidate_file": "outputs/ai_generated_output/nemotron_warehouse_shift_class_sequence.py"
+}

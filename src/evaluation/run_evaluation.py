@@ -2,7 +2,10 @@ import csv
 import json
 from pathlib import Path
 
-from evaluator import evaluate
+if __package__:
+    from .evaluator import evaluate
+else:
+    from evaluator import evaluate
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent

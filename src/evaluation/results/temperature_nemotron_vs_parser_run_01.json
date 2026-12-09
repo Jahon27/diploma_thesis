@@ -1,0 +1,89 @@
+{
+  "syntax_valid": true,
+  "classes": {
+    "reference_count": 2,
+    "candidate_count": 2,
+    "correct_count": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "methods": {
+    "reference_count": 4,
+    "candidate_count": 4,
+    "correct_count": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "attributes": {
+    "reference_count": 2,
+    "candidate_count": 2,
+    "exact_correct_count": 0,
+    "renamed_count": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "exact_name_recall": 0.0,
+    "renamed": [
+      {
+        "reference": "TemperatureDisplay.displayedCelsius",
+        "candidate": "TemperatureDisplay._displayedCelsius"
+      },
+      {
+        "reference": "TemperatureSensor.currentCelsius",
+        "candidate": "TemperatureSensor._currentCelsius"
+      }
+    ],
+    "missing": [],
+    "invented": []
+  },
+  "calls": {
+    "reference_count": 1,
+    "candidate_count": 0,
+    "correct_count": 0,
+    "precision": 1.0,
+    "recall": 0.0,
+    "missing": [
+      "sensor.readCelsius"
+    ],
+    "extra": [],
+    "exact_order_match": false,
+    "reference_order": [
+      "sensor.readCelsius"
+    ],
+    "candidate_order": []
+  },
+  "control_flow": {
+    "exact_match": true,
+    "reference": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    },
+    "candidate": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    },
+    "difference": {
+      "while": 0,
+      "for": 0,
+      "if": 0
+    }
+  },
+  "reference_conditions": [],
+  "candidate_conditions": [],
+  "uml_fidelity": {
+    "class_f1": 1.0,
+    "method_f1": 1.0,
+    "attribute_f1": 1.0,
+    "call_f1": 0.0,
+    "control_flow_score": 1.0,
+    "overall_uml_fidelity": 0.8
+  },
+  "reference_kind": "rule_based_baseline",
+  "reference_file": "outputs/parser_generated_output/temperature.py",
+  "candidate_file": "outputs/ai_generated_output/nemotron_temperature_class_sequence.py"
+}

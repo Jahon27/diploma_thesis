@@ -1,27 +1,27 @@
 {
   "syntax_valid": true,
   "classes": {
-    "reference_count": 4,
-    "candidate_count": 4,
-    "correct_count": 4,
+    "reference_count": 9,
+    "candidate_count": 9,
+    "correct_count": 9,
     "precision": 1.0,
     "recall": 1.0,
     "missing": [],
     "extra": []
   },
   "methods": {
-    "reference_count": 8,
-    "candidate_count": 8,
-    "correct_count": 8,
+    "reference_count": 33,
+    "candidate_count": 33,
+    "correct_count": 33,
     "precision": 1.0,
     "recall": 1.0,
     "missing": [],
     "extra": []
   },
   "attributes": {
-    "reference_count": 4,
-    "candidate_count": 4,
-    "exact_correct_count": 4,
+    "reference_count": 25,
+    "candidate_count": 25,
+    "exact_correct_count": 25,
     "renamed_count": 0,
     "precision": 1.0,
     "recall": 1.0,
@@ -31,49 +31,75 @@
     "invented": []
   },
   "calls": {
-    "reference_count": 5,
-    "candidate_count": 5,
-    "correct_count": 5,
+    "reference_count": 13,
+    "candidate_count": 13,
+    "correct_count": 13,
     "precision": 1.0,
     "recall": 1.0,
     "missing": [],
     "extra": [],
     "exact_order_match": true,
     "reference_order": [
-      "user.enterCredentials",
-      "authenticationservice.validateCredentials",
-      "userrepository.findUser",
-      "session.createSession",
-      "user.showDashboard"
+      "customer.checkOut",
+      "cart.calculateTotal",
+      "product.checkAvailability",
+      "inventory.checkStock",
+      "payment.processPayment",
+      "order.createOrder",
+      "inventory.reserveProduct",
+      "product.updateStock",
+      "shipping.createShipment",
+      "notification.sendConfirmation",
+      "cart.clearCart",
+      "notification.sendPaymentFailure",
+      "notification.sendOutOfStock"
     ],
     "candidate_order": [
-      "user.enterCredentials",
-      "authenticationservice.validateCredentials",
-      "userrepository.findUser",
-      "session.createSession",
-      "user.showDashboard"
+      "customer.checkOut",
+      "cart.calculateTotal",
+      "product.checkAvailability",
+      "inventory.checkStock",
+      "payment.processPayment",
+      "order.createOrder",
+      "inventory.reserveProduct",
+      "product.updateStock",
+      "shipping.createShipment",
+      "notification.sendConfirmation",
+      "cart.clearCart",
+      "notification.sendPaymentFailure",
+      "notification.sendOutOfStock"
     ]
   },
   "control_flow": {
     "exact_match": true,
     "reference": {
-      "if": 0,
-      "while": 0,
+      "if": 2,
+      "while": 2,
       "for": 0
     },
     "candidate": {
-      "if": 0,
-      "while": 0,
+      "if": 2,
+      "while": 2,
       "for": 0
     },
     "difference": {
+      "while": 0,
       "for": 0,
-      "if": 0,
-      "while": 0
+      "if": 0
     }
   },
-  "reference_conditions": [],
-  "candidate_conditions": [],
+  "reference_conditions": [
+    "while eachCartItem",
+    "if allItemsAvailable",
+    "if paymentSuccessful",
+    "while eachCartItem"
+  ],
+  "candidate_conditions": [
+    "while eachCartItem",
+    "if allItemsAvailable",
+    "if paymentSuccessful",
+    "while eachCartItem"
+  ],
   "uml_fidelity": {
     "class_f1": 1.0,
     "method_f1": 1.0,

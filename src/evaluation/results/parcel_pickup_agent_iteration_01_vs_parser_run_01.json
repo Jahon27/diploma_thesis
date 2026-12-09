@@ -1,0 +1,90 @@
+{
+  "syntax_valid": true,
+  "classes": {
+    "reference_count": 4,
+    "candidate_count": 4,
+    "correct_count": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "methods": {
+    "reference_count": 9,
+    "candidate_count": 9,
+    "correct_count": 9,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "attributes": {
+    "reference_count": 12,
+    "candidate_count": 12,
+    "exact_correct_count": 12,
+    "renamed_count": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "exact_name_recall": 1.0,
+    "renamed": [],
+    "missing": [],
+    "invented": []
+  },
+  "calls": {
+    "reference_count": 4,
+    "candidate_count": 4,
+    "correct_count": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": [],
+    "exact_order_match": true,
+    "reference_order": [
+      "service.collectParcel",
+      "locker.unlock",
+      "log.recordSuccess",
+      "log.recordDenial"
+    ],
+    "candidate_order": [
+      "service.collectParcel",
+      "locker.unlock",
+      "log.recordSuccess",
+      "log.recordDenial"
+    ]
+  },
+  "control_flow": {
+    "exact_match": true,
+    "reference": {
+      "if": 1,
+      "while": 0,
+      "for": 0
+    },
+    "candidate": {
+      "if": 1,
+      "while": 0,
+      "for": 0
+    },
+    "difference": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    }
+  },
+  "reference_conditions": [
+    "if codeValid"
+  ],
+  "candidate_conditions": [
+    "if codeValid"
+  ],
+  "uml_fidelity": {
+    "class_f1": 1.0,
+    "method_f1": 1.0,
+    "attribute_f1": 1.0,
+    "call_f1": 1.0,
+    "control_flow_score": 1.0,
+    "overall_uml_fidelity": 1.0
+  },
+  "reference_kind": "rule_based_baseline",
+  "reference_file": "outputs/parser_generated_output/parcel_pickup.py",
+  "candidate_file": "outputs/agent_generated_output/parcel_pickup_parser_baseline/iteration_01.py"
+}

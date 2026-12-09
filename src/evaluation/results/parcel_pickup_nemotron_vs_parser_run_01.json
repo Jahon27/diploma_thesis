@@ -1,0 +1,141 @@
+{
+  "syntax_valid": true,
+  "classes": {
+    "reference_count": 4,
+    "candidate_count": 4,
+    "correct_count": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "methods": {
+    "reference_count": 9,
+    "candidate_count": 9,
+    "correct_count": 9,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "attributes": {
+    "reference_count": 12,
+    "candidate_count": 15,
+    "exact_correct_count": 0,
+    "renamed_count": 12,
+    "precision": 0.8,
+    "recall": 1.0,
+    "exact_name_recall": 0.0,
+    "renamed": [
+      {
+        "reference": "PickupLog.eventCount",
+        "candidate": "PickupLog._eventCount"
+      },
+      {
+        "reference": "PickupService.attemptCount",
+        "candidate": "PickupService._attemptCount"
+      },
+      {
+        "reference": "PickupKiosk.kioskId",
+        "candidate": "PickupKiosk._kioskId"
+      },
+      {
+        "reference": "ParcelLocker.doorOpen",
+        "candidate": "ParcelLocker._doorOpen"
+      },
+      {
+        "reference": "PickupKiosk.location",
+        "candidate": "PickupKiosk._location"
+      },
+      {
+        "reference": "PickupLog.lastOutcome",
+        "candidate": "PickupLog._lastOutcome"
+      },
+      {
+        "reference": "PickupKiosk.lastStatus",
+        "candidate": "PickupKiosk._lastStatus"
+      },
+      {
+        "reference": "PickupService.serviceId",
+        "candidate": "PickupService._serviceId"
+      },
+      {
+        "reference": "ParcelLocker.parcelId",
+        "candidate": "ParcelLocker._parcelId"
+      },
+      {
+        "reference": "ParcelLocker.lockerId",
+        "candidate": "ParcelLocker._lockerId"
+      },
+      {
+        "reference": "PickupService.pickupCode",
+        "candidate": "PickupService._pickupCode"
+      },
+      {
+        "reference": "PickupLog.logId",
+        "candidate": "PickupLog._logId"
+      }
+    ],
+    "missing": [],
+    "invented": [
+      "PickupKiosk._service",
+      "PickupService._locker",
+      "PickupService._log"
+    ]
+  },
+  "calls": {
+    "reference_count": 4,
+    "candidate_count": 0,
+    "correct_count": 0,
+    "precision": 1.0,
+    "recall": 0.0,
+    "missing": [
+      "locker.unlock",
+      "log.recordDenial",
+      "log.recordSuccess",
+      "service.collectParcel"
+    ],
+    "extra": [],
+    "exact_order_match": false,
+    "reference_order": [
+      "service.collectParcel",
+      "locker.unlock",
+      "log.recordSuccess",
+      "log.recordDenial"
+    ],
+    "candidate_order": []
+  },
+  "control_flow": {
+    "exact_match": false,
+    "reference": {
+      "if": 1,
+      "while": 0,
+      "for": 0
+    },
+    "candidate": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    },
+    "difference": {
+      "while": 0,
+      "for": 0,
+      "if": -1
+    }
+  },
+  "reference_conditions": [
+    "if codeValid"
+  ],
+  "candidate_conditions": [],
+  "uml_fidelity": {
+    "class_f1": 1.0,
+    "method_f1": 1.0,
+    "attribute_f1": 0.8889,
+    "call_f1": 0.0,
+    "control_flow_score": 0.0,
+    "overall_uml_fidelity": 0.5778
+  },
+  "reference_kind": "rule_based_baseline",
+  "reference_file": "outputs/parser_generated_output/parcel_pickup.py",
+  "candidate_file": "outputs/ai_generated_output/nemotron_parcel_pickup_class_sequence.py"
+}

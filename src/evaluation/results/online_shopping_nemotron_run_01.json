@@ -1,112 +1,179 @@
 {
   "syntax_valid": true,
   "classes": {
-    "reference_count": 4,
-    "candidate_count": 4,
-    "correct_count": 4,
+    "reference_count": 9,
+    "candidate_count": 9,
+    "correct_count": 9,
     "precision": 1.0,
     "recall": 1.0,
     "missing": [],
     "extra": []
   },
   "methods": {
-    "reference_count": 8,
-    "candidate_count": 9,
-    "correct_count": 1,
-    "precision": 0.1111,
-    "recall": 0.125,
-    "missing": [
-      "AuthenticationService.validateCredentials",
-      "Session.__init__",
-      "Session.createSession",
-      "User.enterCredentials",
-      "User.showDashboard",
-      "User.showLoginError",
-      "UserRepository.findUser"
-    ],
-    "extra": [
-      "AuthenticationService.__init__",
-      "AuthenticationService.run",
-      "AuthenticationService.show_dashboard",
-      "AuthenticationService.validate_credentials",
-      "Session.create_session",
-      "User.enter_credentials",
-      "User.show_dashboard",
-      "UserRepository.find_user"
-    ]
+    "reference_count": 33,
+    "candidate_count": 33,
+    "correct_count": 33,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
   },
   "attributes": {
-    "reference_count": 4,
-    "candidate_count": 5,
-    "exact_correct_count": 2,
-    "renamed_count": 1,
-    "precision": 0.6,
-    "recall": 0.75,
-    "exact_name_recall": 0.5,
+    "reference_count": 25,
+    "candidate_count": 28,
+    "exact_correct_count": 13,
+    "renamed_count": 12,
+    "precision": 0.8929,
+    "recall": 1.0,
+    "exact_name_recall": 0.52,
     "renamed": [
       {
-        "reference": "User.userId",
-        "candidate": "User.user_id"
+        "reference": "Cart.totalAmount",
+        "candidate": "Cart.total_amount"
+      },
+      {
+        "reference": "Order.orderId",
+        "candidate": "Order.order_id"
+      },
+      {
+        "reference": "Customer.customerId",
+        "candidate": "Customer.customer_id"
+      },
+      {
+        "reference": "Notification.notificationId",
+        "candidate": "Notification.notification_id"
+      },
+      {
+        "reference": "Cart.cartId",
+        "candidate": "Cart.cart_id"
+      },
+      {
+        "reference": "Shipping.shippingId",
+        "candidate": "Shipping.shipping_id"
+      },
+      {
+        "reference": "Order.totalAmount",
+        "candidate": "Order.total_amount"
+      },
+      {
+        "reference": "Product.stockQuantity",
+        "candidate": "Product.stock_quantity"
+      },
+      {
+        "reference": "Inventory.inventoryId",
+        "candidate": "Inventory.inventory_id"
+      },
+      {
+        "reference": "Product.productId",
+        "candidate": "Product.product_id"
+      },
+      {
+        "reference": "Order.orderDate",
+        "candidate": "Order.order_date"
+      },
+      {
+        "reference": "Payment.paymentId",
+        "candidate": "Payment.payment_id"
       }
     ],
-    "missing": [
-      "Session.sessionId"
-    ],
+    "missing": [],
     "invented": [
-      "AuthenticationService.repo",
-      "AuthenticationService.session"
+      "Cart.items",
+      "CartItem.product",
+      "Inventory.products"
     ]
   },
   "calls": {
-    "reference_count": 5,
-    "candidate_count": 0,
-    "correct_count": 0,
-    "precision": 1.0,
-    "recall": 0.0,
+    "reference_count": 13,
+    "candidate_count": 14,
+    "correct_count": 8,
+    "precision": 0.5714,
+    "recall": 0.6154,
     "missing": [
-      "authenticationservice.validateCredentials",
-      "session.createSession",
-      "user.enterCredentials",
-      "user.showDashboard",
-      "userrepository.findUser"
+      "cart.clearCart",
+      "customer.checkOut",
+      "inventory.checkStock",
+      "notification.sendPaymentFailure",
+      "product.updateStock"
     ],
-    "extra": [],
+    "extra": [
+      "cart.addItem",
+      "customer.login",
+      "inventory.updateInventory",
+      "prod.checkAvailability",
+      "prod.updateStock",
+      "shipping.updateShippingStatus"
+    ],
     "exact_order_match": false,
     "reference_order": [
-      "user.enterCredentials",
-      "authenticationservice.validateCredentials",
-      "userrepository.findUser",
-      "session.createSession",
-      "user.showDashboard"
+      "customer.checkOut",
+      "cart.calculateTotal",
+      "product.checkAvailability",
+      "inventory.checkStock",
+      "payment.processPayment",
+      "order.createOrder",
+      "inventory.reserveProduct",
+      "product.updateStock",
+      "shipping.createShipment",
+      "notification.sendConfirmation",
+      "cart.clearCart",
+      "notification.sendPaymentFailure",
+      "notification.sendOutOfStock"
     ],
-    "candidate_order": []
+    "candidate_order": [
+      "customer.login",
+      "product.checkAvailability",
+      "notification.sendOutOfStock",
+      "prod.checkAvailability",
+      "notification.sendOutOfStock",
+      "cart.addItem",
+      "prod.updateStock",
+      "inventory.reserveProduct",
+      "cart.calculateTotal",
+      "order.createOrder",
+      "payment.processPayment",
+      "inventory.updateInventory",
+      "shipping.createShipment",
+      "shipping.updateShippingStatus",
+      "notification.sendConfirmation"
+    ]
   },
   "control_flow": {
-    "exact_match": true,
+    "exact_match": false,
     "reference": {
-      "if": 0,
-      "while": 0,
+      "if": 2,
+      "while": 2,
       "for": 0
     },
     "candidate": {
-      "if": 0,
+      "if": 3,
       "while": 0,
-      "for": 0
+      "for": 1
     },
     "difference": {
-      "for": 0,
-      "if": 0,
-      "while": 0
+      "while": -2,
+      "for": 1,
+      "if": 1
     }
   },
-  "reference_conditions": [],
-  "candidate_conditions": [],
+  "reference_conditions": [
+    "while eachCartItem",
+    "if allItemsAvailable",
+    "if paymentSuccessful",
+    "while eachCartItem"
+  ],
+  "candidate_conditions": [
+    "if not product.checkAvailability(2)",
+    "for (name, qty) in items_to_buy",
+    "if name == 'Widget'",
+    "if not prod.checkAvailability(qty)"
+  ],
   "uml_fidelity": {
     "class_f1": 1.0,
-    "method_f1": 0.1176,
-    "attribute_f1": 0.6667,
-    "call_f1": 0.0,
-    "control_flow_score": 1.0,
-    "overall_uml_fidelity": 0.5569
+    "method_f1": 1.0,
+    "attribute_f1": 0.9434,
+    "call_f1": 0.5926,
+    "control_flow_score": 0.0,
+    "overall_uml_fidelity": 0.7072
   }
 }

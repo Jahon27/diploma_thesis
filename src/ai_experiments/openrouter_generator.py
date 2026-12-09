@@ -7,13 +7,16 @@ import time
 
 from openai import RateLimitError, APIError, APITimeoutError
 
-def call_model(prompt: str, max_attempts: int = 3) -> str:
+DEFAULT_MODEL = "nvidia/nemotron-3-super-120b-a12b:free"
+
+
+def call_model(prompt: str, max_attempts: int = 3, *, model: str = DEFAULT_MODEL) -> str:
     for attempt in range(1, max_attempts + 1):
         print(f"Attempt {attempt}/{max_attempts}...")
 
         try:
             response = client.chat.completions.create(
-                model="nvidia/nemotron-3-super-120b-a12b:free",
+                model=model,
                 messages=[
                     {
                         "role": "user",
@@ -60,7 +63,9 @@ client = OpenAI(
 )
 
 
-def generate_python_from_xml(class_xml: str, sequence_xml: str) -> str:
+def generate_python_from_xml(
+    class_xml: str, sequence_xml: str, *, model: str = DEFAULT_MODEL
+) -> str:
     prompt = f"""
 You are given two UML diagrams exported from draw.io as XML.
 
@@ -105,13 +110,15 @@ SEQUENCE DIAGRAM XML:
 
     print("Sending request to LLM Model...")
 
-    return call_model(prompt)
+    return call_model(prompt, model=model)
 
 
 def generate_from_files(
     class_xml_path,
     sequence_xml_path,
-    output_path
+    output_path,
+    *,
+    model: str = DEFAULT_MODEL,
 ):
     class_xml_path = Path(class_xml_path)
     sequence_xml_path = Path(sequence_xml_path)
@@ -125,7 +132,8 @@ def generate_from_files(
 
     generated_code = generate_python_from_xml(
         class_xml,
-        sequence_xml
+        sequence_xml,
+        model=model,
     )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

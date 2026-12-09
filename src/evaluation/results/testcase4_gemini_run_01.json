@@ -32,18 +32,6 @@
     "exact_name_recall": 0.0,
     "renamed": [
       {
-        "reference": "OrderItem.quantity",
-        "candidate": "OrderItem._quantity"
-      },
-      {
-        "reference": "Inventory.inventoryId",
-        "candidate": "Inventory._inventoryId"
-      },
-      {
-        "reference": "Order.orderId",
-        "candidate": "Order._orderId"
-      },
-      {
         "reference": "Order.totalAmount",
         "candidate": "Order._totalAmount"
       },
@@ -52,12 +40,24 @@
         "candidate": "Product._stockQuantity"
       },
       {
+        "reference": "Order.orderId",
+        "candidate": "Order._orderId"
+      },
+      {
+        "reference": "Inventory.inventoryId",
+        "candidate": "Inventory._inventoryId"
+      },
+      {
         "reference": "Product.productId",
         "candidate": "Product._productId"
       },
       {
         "reference": "Notification.message",
         "candidate": "Notification._message"
+      },
+      {
+        "reference": "OrderItem.quantity",
+        "candidate": "OrderItem._quantity"
       }
     ],
     "missing": [],

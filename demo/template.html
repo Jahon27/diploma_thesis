@@ -11,7 +11,7 @@
 <section><h2>Input diagrams</h2><div class="actions"><button id="classDiagram" aria-pressed="true">Class diagram</button><button id="sequenceDiagram" aria-pressed="false">Sequence diagram</button></div><figure><img id="diagram" alt=""><p id="previewNotice" hidden>This diagram is available as a draw.io source file.</p></figure><button id="downloadDiagram">Download draw.io diagram</button></section>
 <section><h2>Generated Python</h2><output id="score"></output><pre tabindex="0"><code id="code"></code></pre><button id="download">Download Python</button></section>
 </div>
-<section class="metrics"><h2>Evaluation against the reference implementation</h2><table><thead><tr><th>Output</th><th>Python syntax</th><th>UML fidelity</th></tr></thead><tbody id="comparison"></tbody></table></section>
+<section class="metrics" style="overflow-x:auto"><h2>Evaluation</h2><p id="comparisonBasis"></p><p>Call order and condition checks are reported separately from UML fidelity.</p><table><thead><tr><th>Output</th><th>Python syntax</th><th>UML fidelity</th><th>Call order</th><th>Conditions</th></tr></thead><tbody id="comparison"></tbody></table></section>
 </main>
 <script>
 const cases = __CASES__;
@@ -37,20 +37,22 @@ function showOutput() {
   get('score').textContent = item ? 'UML fidelity: ' + fidelity(item) : '';
   get('download').disabled = !item;
 }
+const matchStatus = value => value == null ? '—' : value ? 'Match' : 'Mismatch';
 function showCase() {
+  get('comparisonBasis').textContent = active().comparison;
   variant.replaceChildren(...active().variants.map(item => new Option(item.label)));
   if (!active().variants.length) variant.add(new Option('No saved output'));
   variant.disabled = !active().variants.length;
   get('comparison').replaceChildren(...active().variants.map(item => {
     const row = document.createElement('tr');
-    for (const value of [item.label, item.syntax == null ? 'Not checked' : (item.syntax ? 'Passed' : 'Failed'), fidelity(item)]) {
+    for (const value of [item.label, item.syntax == null ? 'Not checked' : (item.syntax ? 'Passed' : 'Failed'), fidelity(item), matchStatus(item.orderMatch), matchStatus(item.conditionsMatch)]) {
       row.insertCell().textContent = value;
     }
     return row;
   }));
   if (!active().variants.length) {
     const cell = get('comparison').insertRow().insertCell();
-    cell.colSpan = 3;
+    cell.colSpan = 5;
     cell.textContent = 'No saved output for this diagram pair.';
   }
   showDiagram();

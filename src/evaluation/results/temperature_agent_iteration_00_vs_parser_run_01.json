@@ -1,0 +1,80 @@
+{
+  "syntax_valid": true,
+  "classes": {
+    "reference_count": 2,
+    "candidate_count": 2,
+    "correct_count": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "methods": {
+    "reference_count": 4,
+    "candidate_count": 4,
+    "correct_count": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "attributes": {
+    "reference_count": 2,
+    "candidate_count": 2,
+    "exact_correct_count": 2,
+    "renamed_count": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "exact_name_recall": 1.0,
+    "renamed": [],
+    "missing": [],
+    "invented": []
+  },
+  "calls": {
+    "reference_count": 1,
+    "candidate_count": 1,
+    "correct_count": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": [],
+    "exact_order_match": true,
+    "reference_order": [
+      "sensor.readCelsius"
+    ],
+    "candidate_order": [
+      "sensor.readCelsius"
+    ]
+  },
+  "control_flow": {
+    "exact_match": true,
+    "reference": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    },
+    "candidate": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    },
+    "difference": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    }
+  },
+  "reference_conditions": [],
+  "candidate_conditions": [],
+  "uml_fidelity": {
+    "class_f1": 1.0,
+    "method_f1": 1.0,
+    "attribute_f1": 1.0,
+    "call_f1": 1.0,
+    "control_flow_score": 1.0,
+    "overall_uml_fidelity": 1.0
+  },
+  "reference_kind": "rule_based_baseline",
+  "reference_file": "outputs/parser_generated_output/temperature.py",
+  "candidate_file": "outputs/agent_generated_output/temperature_parser_baseline/iteration_00.py"
+}

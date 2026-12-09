@@ -1,0 +1,98 @@
+{
+  "syntax_valid": true,
+  "classes": {
+    "reference_count": 5,
+    "candidate_count": 5,
+    "correct_count": 5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "methods": {
+    "reference_count": 15,
+    "candidate_count": 15,
+    "correct_count": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "attributes": {
+    "reference_count": 20,
+    "candidate_count": 20,
+    "exact_correct_count": 20,
+    "renamed_count": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "exact_name_recall": 1.0,
+    "renamed": [],
+    "missing": [],
+    "invented": []
+  },
+  "calls": {
+    "reference_count": 7,
+    "candidate_count": 7,
+    "correct_count": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missing": [],
+    "extra": [],
+    "exact_order_match": true,
+    "reference_order": [
+      "queue.dequeue",
+      "printer.canPrint",
+      "printer.printDocument",
+      "job.markPrinted",
+      "log.recordPrinted",
+      "job.markDeferred",
+      "log.recordDeferred"
+    ],
+    "candidate_order": [
+      "queue.dequeue",
+      "printer.canPrint",
+      "printer.printDocument",
+      "job.markPrinted",
+      "log.recordPrinted",
+      "job.markDeferred",
+      "log.recordDeferred"
+    ]
+  },
+  "control_flow": {
+    "exact_match": true,
+    "reference": {
+      "if": 1,
+      "while": 1,
+      "for": 0
+    },
+    "candidate": {
+      "if": 1,
+      "while": 1,
+      "for": 0
+    },
+    "difference": {
+      "if": 0,
+      "while": 0,
+      "for": 0
+    }
+  },
+  "reference_conditions": [
+    "while queuedJob",
+    "if printerReady"
+  ],
+  "candidate_conditions": [
+    "while queuedJob",
+    "if printerReady"
+  ],
+  "uml_fidelity": {
+    "class_f1": 1.0,
+    "method_f1": 1.0,
+    "attribute_f1": 1.0,
+    "call_f1": 1.0,
+    "control_flow_score": 1.0,
+    "overall_uml_fidelity": 1.0
+  },
+  "reference_kind": "rule_based_baseline",
+  "reference_file": "outputs/parser_generated_output/print_batch.py",
+  "candidate_file": "outputs/agent_generated_output/print_batch_parser_baseline/iteration_01.py"
+}
