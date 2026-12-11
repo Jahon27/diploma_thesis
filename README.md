@@ -182,7 +182,7 @@ In Progress:
 - Worked on the experimental evaluation chapter, focusing on the test scenarios, reference implementations, and UML fidelity metrics
 - Reviewed the saved results and worked on describing their limitations in the thesis
 
-## Week 15 (07.12 – 11.12) — Planned
+## Week 15 (07.12 – 11.12) 
 - Continue drafting the thesis and revise the descriptions of the implementation and experimental setup
 - Select representative diagrams, generated code, and evaluation results for the Project Seminar 2 pre-defense
 
@@ -231,3 +231,20 @@ src/
 ├── reference/
 └── main.py
 ```
+
+## Run the Web Demo
+
+Open [demo.html](demo.html) in a browser. The page displays saved outputs and works offline without a server or an API key.
+
+1. Choose a **Scenario**, such as **Online shopping** or **Dataset backup**.
+2. Switch between **Class diagram** and **Sequence diagram** to inspect the inputs.
+3. Choose an **Output** to view the generated Python. In **Online shopping**, try **Rule-based**, **Nemotron**, and **Agent iteration 0** and **1**.
+4. Scroll to **Evaluation** to compare syntax, UML fidelity, call order, and conditions where scores are available. Use **Download Python** or **Download draw.io diagram** to save the selected file.
+
+To rebuild the demo after updating the saved outputs, run the following from the repository root:
+
+```bash
+python demo/build.py
+```
+
+Then refresh `demo.html` in your browser.
